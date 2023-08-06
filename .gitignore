@@ -5,7 +5,9 @@ cmake-build-*/
 
 pgns/
 nets/
+wandb/
+
+*.ckpt
+*.pt
 
 *.pyc
-
-wandb/

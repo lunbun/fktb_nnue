@@ -1,0 +1,2 @@
+set LIBCHESS_PATH=C:\Users\lando\Desktop\Programming\c++\chess_training_positions\cmake-build-release-visual-studio\nn_lib
+python main.py C:\Users\lando\Desktop\Programming\c++\chess_training_positions\pgns\lichess_db_standard_rated_2018-03.pgn.bin

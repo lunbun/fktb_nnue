@@ -13,12 +13,14 @@ EPOCHS: Final[int] = 10
 SEED: Final[int] = 1
 LOG_INTERVAL: Final[int] = 1000
 
+start_epoch = 0
 loss_fn: torch.nn.Module
 optimizer: torch.optim.Optimizer
 
 
 def init():
-    global loss_fn, optimizer
+    global start_epoch, loss_fn, optimizer
+    start_epoch = 0
     loss_fn = torch.nn.MSELoss()
     optimizer = torch.optim.Adam(network.net.parameters(), lr=LEARNING_RATE)
 
@@ -124,6 +126,7 @@ def train():
     wandb.init(project="chess-nn", config={
         "learning_rate": LEARNING_RATE,
         "batch_size": BATCH_SIZE,
+        "start_epoch": start_epoch + 1,
         "epochs": EPOCHS,
         "seed": SEED,
         "dataset": dataset.ds.path,
@@ -132,7 +135,7 @@ def train():
 
     wandb.watch(network.net, log_freq=LOG_INTERVAL)
 
-    for i in range(EPOCHS):
+    for i in range(start_epoch, EPOCHS):
         print(f"Epoch {i + 1}:")
         print("-------------------------------")
 

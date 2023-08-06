@@ -17,16 +17,16 @@ def load_net(path: str):
 def load_ckpt(path: str):
     checkpoint = torch.load(path)
 
-    # TODO: Set epochs in training.py
     epoch = checkpoint["epoch"]
     network.net.load_state_dict(checkpoint["model_state_dict"])
 
+    training.start_epoch = epoch
     training.optimizer = torch.optim.Adam(network.net.parameters(), lr=training.LEARNING_RATE)
     training.optimizer.load_state_dict(checkpoint["optimizer_state_dict"])
     training.loss_fn = checkpoint["loss_fn"]
 
     print(f"Loaded checkpoint from {path}")
-    print(f"    Epoch: {epoch + 1} (atm this is not used)")
+    print(f"    Epoch: {epoch + 1}")
 
 
 def evaluate(fen: str):
