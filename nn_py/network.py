@@ -15,9 +15,9 @@ def init():
     print(f"Using {device} device")
 
     net = torch.nn.Sequential(
-        torch.nn.Linear(INPUT_COUNT, 256),
+        torch.nn.Linear(INPUT_COUNT, 32),
         torch.nn.ReLU(),
-        torch.nn.Linear(256, 32),
+        torch.nn.Linear(32, 32),
         torch.nn.ReLU(),
         torch.nn.Linear(32, 8),
         torch.nn.ReLU(),
