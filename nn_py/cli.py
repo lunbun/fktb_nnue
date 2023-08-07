@@ -7,6 +7,7 @@ import training
 import numpy as np
 from dataset import ChessDataset
 from training import train
+from weights_vis import visualize_weights
 
 
 def load_net(path: str):
@@ -85,6 +86,7 @@ def handle_command(command: str):
         print("    eval <fen>                Evaluate a position")
         print("    train                     Train the network")
         print("    save_bin <path>           Save the network as a .bin file for use in FKTB")
+        print("    vis_h1                    Visualize the weights of the first hidden layer")
         print("    load_dataset <path>       Load a dataset")
         print("    print_example <index>     Print an example from the dataset")
         print("    exit, quit                Exit the program")
@@ -108,6 +110,10 @@ def handle_command(command: str):
 
     if command.startswith("save_bin "):
         save_bin(command[9:])
+        return
+
+    if command == "vis_h1":
+        visualize_weights(network.net[0].weight)
         return
 
     if command.startswith("load_dataset "):
